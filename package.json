@@ -9,10 +9,28 @@
     "dev": "node server.js"
   },
   "dependencies": {
+    "body-parser": "^2.3.0",
     "cookie-parser": "^1.4.7",
-    "express": "^4.21.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^9.0.6",
     "qrcode": "^1.5.4"
-  }
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/katednll/carecoat-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/katednll/carecoat-app/issues"
+  },
+  "homepage": "https://github.com/katednll/carecoat-app#readme"
 }

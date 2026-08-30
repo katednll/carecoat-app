@@ -6,7 +6,6 @@
   <title>CareCoat Painting & Handyman Services</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +25,12 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
-        <!-- <li><a href="#auth">Login/Register</a></li> -->
       </ul>
     </nav>
   </header>
 
   <main id="main-content">
+    <!-- Hero -->
     <section id="home" class="hero">
       <div class="hero-content">
         <h1>CareCoat Painting & Handyman Services</h1>
@@ -55,46 +54,24 @@
       </div>
     </section>
 
+    <!-- Services -->
     <section id="services" class="section">
       <h2>Our Services</h2>
       <div class="services-grid">
-        <article class="card">
-          <h3>Painting - Interior & Exterior</h3>
-          <!-- <p>Interior and exterior painting for homes, units, offices, and commercial spaces.</p> -->
-        </article>
-        <article class="card">
-          <h3>Residential & Commercial</h3>
-        </article>
-        <article class="card">
-          <h3>Surface Preparation</h3>
-          <!-- <p>Sanding, patching, priming, and prep work to ensure a durable finish.</p> -->
-        </article>
-        <article class="card">
-          <h3>Plaster Repairs</h3>
-          <!-- <p>Plaster repairs, general fixes, trim replacement, and minor carpentry.</p> -->
-        </article>
-        <article class="card">
-          <h3>Doors, Trims & Skirting</h3>
-        </article>
-        <article class="card">
-          <h3>General Repairs</h3>
-        </article>
-        <article class="card">
-          <h3>Fixtures & Fittings</h3>
-        </article>
-        <article class="card">
-          <h3>Minor Carpentry</h3>
-        </article>
-        <article class="card">
-          <h3>Maintenance</h3>
-          <!-- <p>Routine property maintenance, clean-up, rubbish removal, fixtures, and fittings.</p> -->
-        </article>
-        <article class="card">
-          <h3>Clean up & Rubbish Removal</h3>
-        </article>
+        <article class="card"><h3>Painting - Interior & Exterior</h3></article>
+        <article class="card"><h3>Residential & Commercial</h3></article>
+        <article class="card"><h3>Surface Preparation</h3></article>
+        <article class="card"><h3>Plaster Repairs</h3></article>
+        <article class="card"><h3>Doors, Trims & Skirting</h3></article>
+        <article class="card"><h3>General Repairs</h3></article>
+        <article class="card"><h3>Fixtures & Fittings</h3></article>
+        <article class="card"><h3>Minor Carpentry</h3></article>
+        <article class="card"><h3>Maintenance</h3></article>
+        <article class="card"><h3>Clean up & Rubbish Removal</h3></article>
       </div>
     </section>
 
+    <!-- Portfolio -->
     <section id="portfolio" class="section">
       <h2>Portfolio</h2>
       <div class="portfolio-box">
@@ -105,46 +82,13 @@
       </div>
     </section>
 
-    <!-- <section id="auth" class="section auth-grid">
-      <div class="card">
-        <h2>Register</h2>
-        <form id="registerForm" novalidate>
-          <label for="registerUsername">Username</label>
-          <input id="registerUsername" name="username" type="text" required minlength="3" aria-required="true" />
-
-          <label for="registerEmail">Email</label>
-          <input id="registerEmail" name="email" type="email" required aria-required="true" />
-
-          <label for="registerPassword">Password</label>
-          <input id="registerPassword" name="password" type="password" required minlength="8" aria-required="true" />
-
-          <button type="submit" class="btn btn-primary">Create Account</button>
-          <p id="registerMessage" class="form-message" aria-live="polite"></p>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Login</h2>
-        <form id="loginForm" novalidate>
-          <label for="loginIdentity">Username or Email</label>
-          <input id="loginIdentity" name="identity" type="text" required aria-required="true" />
-
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" name="password" type="password" required aria-required="true" />
-
-          <button type="submit" class="btn btn-primary">Login</button>
-          <button type="button" id="logoutBtn" class="btn btn-secondary">Logout</button>
-          <p id="loginMessage" class="form-message" aria-live="polite"></p>
-        </form>
-      </div>
-    </section> -->
-
+    <!-- Request Service -->
     <section id="request" class="section">
       <div class="card">
         <h2>Request a Service</h2>
         <form id="serviceRequestForm" novalidate>
           <label for="serviceType">Service Type</label>
-          <select id="serviceType" name="serviceType" required aria-required="true">
+          <select id="serviceType" name="serviceType" required>
             <option value="">Select a service</option>
             <option value="Painting - Interior & Exterior">Painting - Interior & Exterior</option>
             <option value="Residential & Commercial">Residential & Commercial</option>
@@ -156,17 +100,21 @@
             <option value="Minor Carpentry">Minor Carpentry</option>
             <option value="Maintenance">Maintenance</option>
             <option value="Clean up & Rubbish Removal">Clean up & Rubbish Removal</option>
-
           </select>
 
           <label for="location">Location</label>
           <input id="location" name="location" type="text" required />
+
+          <!-- ✅ Added Email field -->
+          <label for="serviceEmail">Email</label>
+          <input id="serviceEmail" name="email" type="email" required />
 
           <label for="preferredDate">Preferred Date</label>
           <input id="preferredDate" name="preferredDate" type="date" required />
 
           <label for="details">Job Details</label>
           <textarea id="details" name="details" rows="5" required></textarea>
+          <input type="hidden" id="serviceCsrf" name="csrfToken" />
 
           <button type="submit" class="btn btn-primary">Submit Request</button>
           <p id="serviceRequestMessage" class="form-message" aria-live="polite"></p>
@@ -174,16 +122,16 @@
       </div>
     </section>
 
-    <!-- ✅ Updated Contact Section -->
+    <!-- Contact -->
     <section id="contact" class="section contact-grid">
-  <div class="card contact-info">
-    <h2>Get in Touch</h2>
-    <p><i class="fas fa-phone icon"></i> <strong>Phone:</strong> <a href="tel:0430623636">0430 623 636</a></p>
-    <p><i class="fas fa-envelope icon"></i> <strong>Email:</strong> <a href="mailto:carecoatpainting@gmail.com">carecoatpainting@gmail.com</a></p>
-    <p><i class="fas fa-map-marker-alt icon"></i> <strong>Location:</strong> Sydney, NSW (Servicing Sydney & Surrounds)</p>
-    <p><i class="fas fa-globe icon"></i> <strong>Website:</strong> <a href="https://carecoatpainting.com.au" target="_blank" rel="noopener">carecoatpainting.com.au</a></p>
-    <p class="slogan">Quality you can see. Care you can trust.</p>
-  </div>
+      <div class="card contact-info">
+        <h2>Get in Touch</h2>
+        <p><i class="fas fa-phone icon"></i> <strong>Phone:</strong> <a href="tel:0430623636">0430 623 636</a></p>
+        <p><i class="fas fa-envelope icon"></i> <strong>Email:</strong> <a href="mailto:carecoatpainting@gmail.com">carecoatpainting@gmail.com</a></p>
+        <p><i class="fas fa-map-marker-alt icon"></i> <strong>Location:</strong> Sydney, NSW (Servicing Sydney & Surrounds)</p>
+        <p><i class="fas fa-globe icon"></i> <strong>Website:</strong> <a href="https://carecoatpainting.com.au" target="_blank" rel="noopener">carecoatpainting.com.au</a></p>
+        <p class="slogan">Quality you can see. Care you can trust.</p>
+      </div>
 
       <div class="card contact-form">
         <h2>Send Us a Message</h2>
@@ -191,11 +139,13 @@
           <label for="contactName">Name</label>
           <input id="contactName" name="name" type="text" required />
 
+          <!-- ✅ Email field -->
           <label for="contactEmail">Email</label>
           <input id="contactEmail" name="email" type="email" required />
 
           <label for="contactMessage">Message</label>
           <textarea id="contactMessage" name="message" rows="5" required></textarea>
+          <input type="hidden" id="contactCsrf" name="csrfToken" />
 
           <button type="submit" class="btn btn-primary">Send Message</button>
           <p id="contactMessageBox" class="form-message" aria-live="polite"></p>

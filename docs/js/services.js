@@ -1,3 +1,8 @@
+console.log("✅ services.js loaded");
+
+
+
+// Utility: show messages
 function setMessage(elementId, message, type = '') {
   const el = document.getElementById(elementId);
   if (!el) return;
@@ -5,164 +10,104 @@ function setMessage(elementId, message, type = '') {
   el.className = `form-message ${type}`;
 }
 
-async function requestJson(url, options = {}) {
-  const response = await fetch(url, {
-    credentials: 'same-origin',
-    headers: {
-      'Content-Type': 'application/json',
-      'CSRF-Token': window.CSRF_TOKEN || '',
-      ...(options.headers || {})
-    },
-    ...options
-  });
+// Fetch CSRF + portfolio link
+async function initConfig() {
+  try {
+    const res = await fetch('/api/config');
+    const data = await res.json();
 
-  const result = await response.json();
+    // Insert CSRF tokens
+    const contactCsrf = document.getElementById('contactCsrf');
+    const serviceCsrf = document.getElementById('serviceCsrf');
+    if (contactCsrf) contactCsrf.value = data.csrfToken;
+    if (serviceCsrf) serviceCsrf.value = data.csrfToken;
 
-  if (!response.ok) {
-    throw new Error(result.error || 'Request failed.');
+    // Portfolio link
+    const portfolioLink = document.getElementById('portfolioLink');
+    if (portfolioLink) portfolioLink.href = data.portfolioUrl;
+  } catch (err) {
+    console.error('Failed to load config:', err);
   }
-
-  return result;
 }
 
+// Contact form handler
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // stop reload
     setMessage('contactMessageBox', '');
 
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-    payload.captcha = '7';
+    const payload = {
+      name: document.getElementById('contactName').value,
+      email: document.getElementById('contactEmail').value, // ✅ visitor email
+      message: document.getElementById('contactMessage').value,
+      csrfToken: document.getElementById('contactCsrf').value
+    };
+
     try {
-      await requestJson('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      const data = await res.json();
 
-      setMessage('contactMessageBox', 'Your message has been sent successfully.', 'success');
-      form.reset();
-    } catch (error) {
-      setMessage('contactMessageBox', error.message, 'error');
+      if (res.ok) {
+        setMessage('contactMessageBox', data.message, 'success');
+        form.reset();
+      } else {
+        setMessage('contactMessageBox', data.error || 'Failed to send message.', 'error');
+      }
+    } catch (err) {
+      setMessage('contactMessageBox', 'Error sending message.', 'error');
     }
   });
 }
 
+// Service request form handler
 function initServiceRequestForm() {
   const form = document.getElementById('serviceRequestForm');
   if (!form) return;
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // stop reload
     setMessage('serviceRequestMessage', '');
 
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
+    const payload = {
+      serviceType: document.getElementById('serviceType').value,
+      location: document.getElementById('location').value,
+      email: document.getElementById('serviceEmail').value, // ✅ visitor email
+      preferredDate: document.getElementById('preferredDate').value,
+      details: document.getElementById('details').value,
+      csrfToken: document.getElementById('serviceCsrf').value
+    };
 
     try {
-      await requestJson('/api/service-requests', {
+      const res = await fetch('/api/service-requests', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      const data = await res.json();
 
-      setMessage('serviceRequestMessage', 'Service request submitted successfully.', 'success');
-      form.reset();
-    } catch (error) {
-      setMessage('serviceRequestMessage', error.message, 'error');
-    }
-  });
-}
-
-async function loadRequests() {
-  const container = document.getElementById('requestsContainer');
-  if (!container) return;
-
-  try {
-    const result = await requestJson('/api/service-requests');
-    container.innerHTML = '';
-
-    if (!result.requests.length) {
-      container.innerHTML = '<p>No service requests found.</p>';
-      return;
-    }
-
-    result.requests.forEach((request) => {
-      const card = document.createElement('article');
-      card.className = 'request-card';
-
-      const adminControls = window.location.pathname === '/dashboard'
-        ? `
-          <label for="status-${request.id}">Update Status</label>
-          <select id="status-${request.id}">
-            <option ${request.status === 'Pending' ? 'selected' : ''}>Pending</option>
-            <option ${request.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-            <option ${request.status === 'Completed' ? 'selected' : ''}>Completed</option>
-            <option ${request.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-          </select>
-          <button class="btn btn-secondary" data-request-id="${request.id}">Save</button>
-        `
-        : '';
-
-      card.innerHTML = `
-        <span class="status-badge">${request.status}</span>
-        <h3>${request.serviceType}</h3>
-        <p><strong>Customer:</strong> ${request.customerName}</p>
-        <p><strong>Location:</strong> ${request.location}</p>
-        <p><strong>Preferred Date:</strong> ${request.preferredDate}</p>
-        <p><strong>Details:</strong> ${request.details}</p>
-        ${adminControls}
-      `;
-
-      container.appendChild(card);
-    });
-
-    bindAdminStatusActions();
-  } catch (error) {
-    const adminMessage = document.getElementById('adminMessage');
-    if (adminMessage) {
-      adminMessage.textContent = error.message;
-      adminMessage.className = 'form-message error';
-    }
-  }
-}
-
-function bindAdminStatusActions() {
-  const buttons = document.querySelectorAll('[data-request-id]');
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', async () => {
-      const requestId = button.getAttribute('data-request-id');
-      const select = document.getElementById(`status-${requestId}`);
-      const status = select.value;
-
-      try {
-        await requestJson(`/api/service-requests/${requestId}`, {
-          method: 'PATCH',
-          body: JSON.stringify({ status })
-        });
-
-        const adminMessage = document.getElementById('adminMessage');
-        if (adminMessage) {
-          adminMessage.textContent = 'Request status updated successfully.';
-          adminMessage.className = 'form-message success';
-        }
-
-        loadRequests();
-      } catch (error) {
-        const adminMessage = document.getElementById('adminMessage');
-        if (adminMessage) {
-          adminMessage.textContent = error.message;
-          adminMessage.className = 'form-message error';
-        }
+      if (res.ok) {
+        setMessage('serviceRequestMessage', data.message, 'success');
+        form.reset();
+      } else {
+        setMessage('serviceRequestMessage', data.error || 'Failed to submit request.', 'error');
       }
-    });
+    } catch (err) {
+      setMessage('serviceRequestMessage', 'Error submitting request.', 'error');
+    }
   });
 }
 
+// Init everything
 document.addEventListener('DOMContentLoaded', () => {
+  console.log("✅ services.js loaded");
+  initConfig();
   initContactForm();
   initServiceRequestForm();
-  loadRequests();
 });
