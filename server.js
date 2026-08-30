@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname, 'docs')));
 
 // Nodemailer transporter
 const transporter = nodemailer.createTransport({
-  service: 'gmail', // or 'Outlook365'
+  service: 'gmail', 
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS
@@ -50,7 +50,7 @@ app.post('/api/service-requests', async (req, res) => {
   const { serviceType, location, email, preferredDate, details } = req.body;
   try {
     await transporter.sendMail({
-      from: email,   // ✅ fixed
+      from: email,  
       to: process.env.SMTP_USER,
       replyTo: email,
       subject: `New Service Request: ${serviceType}`,

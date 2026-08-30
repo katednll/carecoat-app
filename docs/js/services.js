@@ -1,4 +1,4 @@
-console.log("✅ services.js loaded");
+//console.log("✅ services.js loaded");
 
 
 
@@ -78,7 +78,7 @@ function initServiceRequestForm() {
     const payload = {
       serviceType: document.getElementById('serviceType').value,
       location: document.getElementById('location').value,
-      email: document.getElementById('serviceEmail').value, // ✅ visitor email
+      email: document.getElementById('serviceEmail').value, // user email
       preferredDate: document.getElementById('preferredDate').value,
       details: document.getElementById('details').value,
       csrfToken: document.getElementById('serviceCsrf').value
