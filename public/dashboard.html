@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - CareCoat</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Dashboard navigation">
+      <div class="brand">
+        <span class="brand-mark">CARE</span><span class="brand-accent">COAT</span>
+        <p class="brand-subtitle">Admin Dashboard</p>
+      </div>
+      <a href="/" class="btn btn-secondary">Back to Site</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <h1>Service Requests</h1>
+    <div id="adminMessage" class="form-message" aria-live="polite"></div>
+    <div id="requestsContainer" class="requests-grid"></div>
+  </main>
+
+  <script type="module" src="/js/services.js"></script>
+</body>
+</html>
